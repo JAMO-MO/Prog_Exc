@@ -6,5 +6,9 @@ namespace T1.Services
 {
     internal class LicenceCalculatorService
     {
+        public void StartLicenceCalculator()
+        {
+
+        }
     }
 }
