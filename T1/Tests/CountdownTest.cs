@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace T1.Services
+namespace T1.Tests
 {
-    internal class NumberGuesserService
+    internal class CountdownTest
     {
     }
 }
