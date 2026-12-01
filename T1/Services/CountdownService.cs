@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace T1.services
+namespace T1.Services
 {
     internal class CountdownService
     {
