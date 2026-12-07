@@ -6,5 +6,11 @@ namespace T1.Tests
 {
     internal class CountdownTest
     {
+        // ---------- User Input Metods ----------
+
+
+
+
+        // ---------- Logic Methods ----------
     }
 }
