@@ -16,6 +16,12 @@ namespace T1.Services
         private int cntdwn;
 
         // ---------- User Input Metods ----------
+        public int ReadStartValue()
+        {
+            Console.WriteLine("Pleas enter start value for countdown: ");
+            return Convert.ToInt32(Console.ReadLine());
+        }
+
 
         private void readValue()
         {
@@ -31,26 +37,44 @@ namespace T1.Services
         }
 
         // ---------- Logic Methods ----------
-
-        private bool checkValue()
+        public bool IsValid (int cntdwn)
         {
-            if (cntdwn > 0)
-            {
-                return true;
-            } else
-            {
-                Console.WriteLine("countdown abgelaufen");
-                return false;
-            }
+            return cntdwn > 0;
         }
 
+        // Actual Countdown logic, seperated because of testing reasons
+        public int CountDown(int cntdwn)
+        {
+            // do while loop
+            do
+            {
+                // Countdown Output + Countdown - 1
+                Console.WriteLine("Countdown: " + cntdwn);
+                cntdwn -= 1;
+                // Loop Condition
+            } while (cntdwn > 0);
+
+            // Returns the end value of the countdown loop (should always be 0)
+            return cntdwn;
+        }
+
+        // Countdown + Validation + User-Input
         public void StartCountdown()
         {
-            readValue();
-            while (checkValue())
+            // User input
+            int cntdwn = ReadStartValue();
+
+            // Validation
+            if (IsValid(cntdwn))
             {
-                Console.WriteLine(cntdwn);
-                cntdwn--;
+                // Countdown loop + Countdwon Output per loop
+                CountDown(cntdwn);
+                Console.WriteLine("Countdown abgelaufen!");
+            }
+            else
+            {
+                // If User-Input is invalid
+                Console.WriteLine("Ungültiger Countdown");
             }
         }
     }
