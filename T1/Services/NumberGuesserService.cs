@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Dynamic;
+using System.Linq.Expressions;
+using System.Reflection.Metadata;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -12,20 +14,40 @@ namespace T1.Services
         {
             int min = requestNumber("min");
             int max = requestNumber("max");
-            int ratezahl = Random.Shared.Next(min, max++);
             int eingabe = requestNumber("geratene");
-            while (eingabe != ratezahl)
+            while (true)
             {
-                if(eingabe < ratezahl)
+                int counter = 1;
+                int ratezahl = Random.Shared.Next(min, max++);
+                while (eingabe != ratezahl)
                 {
-                    Console.WriteLine("zu klein");
-                } else
-                {
-                    Console.WriteLine("zu groß");
+                    counter++;
+                    if (eingabe < ratezahl)
+                    {
+                        Console.WriteLine("zu klein");
+                    }
+                    else
+                    {
+                        Console.WriteLine("zu groß");
+                    }
+                    eingabe = requestNumber("geratene");
                 }
-                eingabe = requestNumber("geratene");
+                Console.WriteLine("Richtiiiiig!!!");
+                Console.WriteLine("du hast " + counter + " Versuche gebraucht.");
+                Console.WriteLine("Gib eine neue Zahl ein oder drück \"q\", um das Spiel zu beenden.");
+                var s = Console.ReadLine();
+                if (s == "q")
+                {
+                    break;
+                }
+                else if (int.TryParse(s, out eingabe))
+                { }
+                else
+                {
+                    Console.WriteLine("ungültige Eingabe. Tschüdldü");
+                    break;
+                }
             }
-            Console.WriteLine("Richtiiiiig!!!");
         }
 
         private int requestNumber(string input)
