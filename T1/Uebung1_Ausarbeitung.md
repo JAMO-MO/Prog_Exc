@@ -16,7 +16,7 @@ Team: Jakob Moser, Samuel Gorbach, Florian Gorbach
 | 5 | Code lesen und Schreibtischtest: Turmrechnen | 4 | Jakob |
 | 6 | Countdown (Live-Demo) | 1 | Jakob |
 | 7 | Zahlen raten: Implementierung, Testläufe und Debuggen | 4 | Samuel |
-| 8 | Zahlen raten: Erweiterung | 1 | Jakob |
+| 8 | Zahlen raten: Erweiterung | 1 | Samuel |
 | 9 | Lizenzrechner | 2 | Florian |
 
 *Graue Texte in eckigen Klammern sind Platzhalter und werden durch den eigenen Inhalt ersetzt.*
