@@ -96,7 +96,7 @@ Datentyp: System.Double
 Ergebnis: 3
 ```
 
-## Aufgabe 7 – Zahlen raten (4 Punkte)
+## Aufgabe 7 – Zahlen raten
 
 Bearbeitet von Samuel
 
