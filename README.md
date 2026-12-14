@@ -1,6 +1,6 @@
-﻿# Übung 1 – Aufgabe 2
+﻿# Modernes Programmieren und Testen – Übung 1
 
-## Datentypen, Operatoren und Ausdrücke
+## Aufgabe 2 – Datentypen, Operatoren und Ausdrücke
 
 Bearbeitet von Samuel
 
@@ -95,3 +95,80 @@ Ergebnis: 1
 Datentyp: System.Double
 Ergebnis: 3
 ```
+
+## Aufgabe 7 – Zahlen raten (4 Punkte)
+
+Bearbeitet von Samuel
+
+### Lösungsidee
+
+Das Programm liest eine Untergrenze und eine Obergrenze ein und zieht daraus eine Zufallszahl. Solange der Tipp von der gesuchten Zahl abweicht, zeigt das Programm an, ob er zu klein oder zu groß ist, und fragt erneut nach. Bei einem Treffer gibt es die Erfolgsmeldung aus und beendet die Runde.
+
+### a) Implementierung
+
+Die Ausarbeitung bezieht sich auf Commit `7b29839` auf `feat/aufgabe-7`. In diesem Stand startet `dotnet run --project T1/T1.csproj` das Menü. Die Eingabe `numberguesser` öffnet das Spiel.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Dynamic;
+using System.Security.Cryptography;
+using System.Text;
+
+namespace T1.Services
+{
+    internal class NumberGuesserService
+    {
+        public void StartNumberGuesser()
+        {
+            int min = requestNumber("min");
+            int max = requestNumber("max");
+            int ratezahl = Random.Shared.Next(min, max++);
+            int eingabe = requestNumber("geratene");
+            while (eingabe != ratezahl)
+            {
+                if(eingabe < ratezahl)
+                {
+                    Console.WriteLine("zu klein");
+                } else
+                {
+                    Console.WriteLine("zu groß");
+                }
+                eingabe = requestNumber("geratene");
+            }
+            Console.WriteLine("Richtiiiiig!!!");
+        }
+
+        private int requestNumber(string input)
+        {
+            Console.WriteLine("gib die " + input + " Nummer an.");
+            try
+            {
+                return Convert.ToInt32(Console.ReadLine());
+            }
+            catch
+            {
+                Console.WriteLine("Gib eine Gültige Nummer an.");
+                return requestNumber(input);
+            }
+        }
+    }
+}
+```
+
+`Random.Shared.Next(min, max++)` erhält den ursprünglichen Wert von `max` als exklusive Obergrenze. Bei `min < max` kann die gezogene Zahl daher zwischen `min` und `max - 1` liegen. Lokal wird `max` durch den Postinkrementoperator anschließend um 1 erhöht. Die Testläufe verwenden aufeinanderfolgende Grenzen, damit jeweils genau eine Zahl gezogen werden kann. Die Implementierung setzt voraus, dass die Untergrenze höchstens so groß ist wie die Obergrenze. Bei vertauschten Grenzen bricht `Random.Next` mit einer Ausnahme ab.
+
+### b) Testläufe
+
+
+
+#### Testlauf 1 – Hinweise und Spielende
+
+
+![Aufgezeichnete Konsolenausgabe des ersten Testlaufs](docs/aufgabe-7/testlauf-1.png)
+
+#### Testlauf 2 – Ungültige Eingabe und negative Zahl
+
+
+![Aufgezeichnete Konsolenausgabe des zweiten Testlaufs](docs/aufgabe-7/testlauf-2.png)
+

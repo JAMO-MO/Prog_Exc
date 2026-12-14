@@ -9,7 +9,6 @@ LicenceCalculatorService licenceService = new LicenceCalculatorService();
 DatatypeService datatypeService = new DatatypeService();
 
 // ---------- Test Instances ----------
-CountdownTests countdownTests = new CountdownTests();
 
 // ---------- Quick Menu ----------
 Console.WriteLine("--- Select a project ---");

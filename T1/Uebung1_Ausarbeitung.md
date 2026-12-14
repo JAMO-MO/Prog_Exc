@@ -16,7 +16,7 @@ Team: Jakob Moser, Samuel Gorbach, Florian Gorbach
 | 5 | Code lesen und Schreibtischtest: Turmrechnen | 4 | Jakob |
 | 6 | Countdown (Live-Demo) | 1 | Jakob |
 | 7 | Zahlen raten: Implementierung, Testläufe und Debuggen | 4 | Samuel |
-| 8 | Zahlen raten: Erweiterung | 1 | Jakob |
+| 8 | Zahlen raten: Erweiterung | 1 | Samuel |
 | 9 | Lizenzrechner | 2 | Florian |
 
 *Graue Texte in eckigen Klammern sind Platzhalter und werden durch den eigenen Inhalt ersetzt.*
@@ -254,7 +254,7 @@ Bearbeitet von: Jakob
 
 ### Lösungsidee
 
-Der Startwert wird eingelesen und mit IsValid() geprüft, ob er größer als 0 ist. Ist er gültig, zählt eine do-while-Schleife in Einer schritten herunter und gibt jeden Schritt aus, weil laut Flussdiagramm zuerst abgezogen und erst danach die Bedingung geprüft wird. Bei einem Wert kleiner oder gleich 0 wird stattdessen „Ungültiger Countdown“ ausgegeben.
+Der Startwert wird eingelesen und mit IsValid() geprüft, ob er größer als 0 ist. Ist er gültig, zählt eine do-while-Schleife in Einerschritten herunter und gibt jeden Schritt aus, weil laut Flussdiagramm zuerst abgezogen und erst danach die Bedingung geprüft wird. Nach der Schleife werden der Endwert 0 und „Countdown finished!“ ausgegeben. Bei einem Wert kleiner oder gleich 0 wird stattdessen „Invalid Countdown!“ ausgegeben.
 
 ### Source Code
 
@@ -267,146 +267,99 @@ using System.Text;
 
 namespace T1.Services
 {
+
     internal class CountdownService
     {
         // ---------- User Input Metods ----------
         public int ReadStartValue()
         {
-            Console.WriteLine("Pleas enter start value for countdown: ");
+            Console.WriteLine("Enter start value for contdown: ");
             return Convert.ToInt32(Console.ReadLine());
         }
 
 
         // ---------- Logic Methods ----------
-        public bool IsValid (int cntdwn)
+        public bool IsValid(int cntdown)
         {
-            return cntdwn > 0;
+            return cntdown > 0;
         }
 
-        // Actual Countdown logic, seperated because of testing reasons
-        public int CountDown(int cntdwn)
-        {
-            // do while loop
-            do
-            {
-                // Countdown Output + Countdown - 1
-                Console.WriteLine("Countdown: " + cntdwn);
-                cntdwn -= 1;
-                // Loop Condition
-            } while (cntdwn > 0);
-
-            // Returns the end value of the countdown loop (should always be 0)
-            return cntdwn;
-        }
-
-        // Countdown + Validation + User-Input
         public void StartCountdown()
         {
-            // User input
             int cntdwn = ReadStartValue();
 
-            // Validation
             if (IsValid(cntdwn))
             {
-                // Countdown loop + Countdwon Output per loop
-                CountDown(cntdwn);
-                Console.WriteLine("Countdown abgelaufen!");
+                do
+                {
+                    Console.WriteLine("Countdown: " + cntdwn);
+                    cntdwn -= 1;
+                } while (cntdwn > 0);
+
+                Console.WriteLine("Countdown: " + cntdwn);
+                Console.WriteLine("Countdown finished!");
             }
             else
             {
-                // If User-Input is invalid
-                Console.WriteLine("Ungültiger Countdown");
+                Console.WriteLine("Invalid Countdown!");
             }
         }
     }
 }
 ```
 
-**CountdownServiceTests.cs**
-
-```csharp
-using System;
-using System.IO;
-using T1.Services;
-
-namespace T1.Tests
-{
-    internal class CountdownTests
-    {
-        public void RunCountdownTests()
-        {
-            CountdownService countdownService = new CountdownService();
-
-            // Validation Tests
-            Console.WriteLine("--- CountdownService Tests ---");
-            Console.WriteLine("IsValid(3)   expected: True   received: " + countdownService.IsValid(3));
-            Console.WriteLine("IsValid(1)   expected: True   received: " + countdownService.IsValid(1));
-            Console.WriteLine("IsValid(0)   expected: False  received: " + countdownService.IsValid(0));
-            Console.WriteLine("IsValid(-5)  expected: False  received: " + countdownService.IsValid(-5));
-
-            // Countdown Tests
-            Console.WriteLine("CountDown(3)  expected: 0  received: " + countdownService.CountDown(3));
-            Console.WriteLine("CountDown(1)  expected: 0  received: " + countdownService.CountDown(1));
-            Console.WriteLine("CountDonw(20) expected: 0 received: " + countdownService.CountDown(-5));
-        }
-    }
-}
-```
-
-**Testfälle User-Input Validation (IsValid)**
+### Testfälle
 
 | **Eingabe** | **Erwartete Ausgabe** | **Tatsächliche Ausgabe** |
 | --- | --- | --- |
-| 3 | True | True |
-| 1 | True | True |
-| 0 | False | False |
-| -5 | False | False |
-
-**Testfälle Counter-Logik (CountDown)**
-
-| **Eingabe** | **Ausgegebene Schritte** | **Erwarteter Rückgabewert** | **Tatsächlicher Rückgabewert** |
-| --- | --- | --- | --- |
-| 3 | 3, 2, 1 | 0 | 0 |
-| 1 | 1 | 0 | 0 |
-| 5 | 5, 4, 3, 2, 1 | 0 | 0 |
-
-CountDown wird im Programm nur aufgerufen, wenn IsValid vorher True geliefert hat. Negative Werte und 0 erreichen die Schleife daher nicht und werden über die Testfälle zu IsValid abgedeckt.
+| 10 | Countdown: 10 bis Countdown: 0, danach „Countdown finished!“ | wie erwartet |
+| -5 | „Invalid Countdown!“ | wie erwartet |
 
 ### Konsolen-Output
 
-**Testtreiber**
+**Testlauf 1: gültiger Startwert (Eingabe 10)**
 
 ```text
---- CountdownService Tests ---
-
-Validation Tests
-IsValid(3)    expected: True    received: True
-IsValid(1)    expected: True    received: True
-IsValid(0)    expected: False   received: False
-IsValid(-5)   expected: False   received: False
-
-Test: CountDown(3)
-Countdown: 3
-Countdown: 2
-Countdown: 1
-expected: 0   received: 0
-
-Test: CountDown(1)
-Countdown: 1
-expected: 0   received: 0
-
-Test: CountDown(5)
+--- Select a project ---
+[1] Countdown
+[2] NumberGuesser
+[3] LicenceCalculator
+Enter project name or number: 1
+Enter start value for contdown:
+10
+Countdown: 10
+Countdown: 9
+Countdown: 8
+Countdown: 7
+Countdown: 6
 Countdown: 5
 Countdown: 4
 Countdown: 3
 Countdown: 2
 Countdown: 1
-expected: 0   received: 0
+Countdown: 0
+Countdown finished!
+```
+
+**Testlauf 2: ungültiger Startwert (Eingabe -5)**
+
+```text
+--- Select a project ---
+[1] Countdown
+[2] NumberGuesser
+[3] LicenceCalculator
+Enter project name or number: 1
+Enter start value for contdown:
+-5
+Invalid Countdown!
 ```
 
 ### Annahmen
 
-Die Testtreiber implementierung wurde bewusst so getroffen, um unnötige komplizierte verfahren und Methoden die wir in den Vorlesungen noch nicht behandelt haben, zu vermeiden.
+- Die Meldungen werden auf Englisch ausgegeben: „Invalid Countdown!“ entspricht „Ungültiger Countdown“ aus dem Flussdiagramm, „Countdown finished!“ entspricht „Countdown abgelaufen!“.
+- Abweichend vom Flussdiagramm wird der Wert von cntdwn bei jedem Schritt ausgegeben, einschließlich des Endwerts 0. Die Angabe erlaubt das ausdrücklich.
+- Es wird eine ganze Zahl eingegeben. Andere Eingaben (z. B. Text) werden nicht abgefangen.
+- Das Programm wurde manuell mit den dokumentierten Eingaben getestet. Auf einen automatisierten Testtreiber wurde verzichtet.
 
 ## Aufgabe 7: Zahlen raten (4 Punkte)
 
@@ -509,7 +462,7 @@ Bearbeitet von: Florian
 
 ### Lösungsidee
 
-*Nach Eingabe der Benutzeranzahl soll **durch** eine **if** **else** Konstruktion die Rabatthöhe bestimmt werden. Anschl**ießend wird der Gesamtpreis mit Lizenzkosten * Benutzeranzahl berechnet und der Rabatt davon abgezogen.*
+Nach Eingabe der Benutzeranzahl soll durch eine if else Konstruktion die Rabatthöhe bestimmt werden. Anschließend wird der Gesamtpreis mit Lizenzkosten \* Benutzeranzahl berechnet und der Rabatt davon abgezogen.
 
 ### a) Source Code
 
@@ -517,36 +470,36 @@ Bearbeitet von: Florian
 
 ```csharp
 int userCount = 0;
-            const decimal licencePrice = 4.99M;
-            decimal fullPrice = 0;
-            decimal discountPercent = 0;
-            decimal discountSum = 0;
-            decimal endPrice = 0;
+const decimal licencePrice = 4.99M;
+decimal fullPrice = 0;
+decimal discountPercent = 0;
+decimal discountSum = 0;
+decimal endPrice = 0;
 
-            Console.WriteLine("Enter amount of Users: ");
-            userCount = Convert.ToInt32(Console.ReadLine());
+Console.WriteLine("Enter amount of Users: ");
+userCount = Convert.ToInt32(Console.ReadLine());
 
-            fullPrice = userCount * licencePrice;
+fullPrice = userCount * licencePrice;
 
-            if(userCount > 14)
-            {
-                discountPercent = 10;
-            }
-            else if (userCount > 4)
-            {
-                discountPercent = 5;
-            }
-            else
-            {
-                discountPercent = 0;
-            }
-            discountSum = (fullPrice / 100) * discountPercent;
-            endPrice = fullPrice - discountSum;
-            Console.WriteLine("--LicenceCalculator--");
-            Console.WriteLine("User Count: " + userCount);
-            Console.WriteLine("By Having " + userCount +" Users, you are granted a discount of " + discountPercent +"%");
-            Console.WriteLine("Discount amount: " + discountSum.ToString("F2") + " EUR");
-            Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2") +" EUR");
+if(userCount > 14)
+{
+    discountPercent = 10;
+}
+else if (userCount > 4)
+{
+    discountPercent = 5;
+}
+else
+{
+    discountPercent = 0;
+}
+discountSum = (fullPrice / 100) * discountPercent;
+endPrice = fullPrice - discountSum;
+Console.WriteLine("--LicenceCalculator--");
+Console.WriteLine("User Count: " + userCount);
+Console.WriteLine("By Having " + userCount +" Users, you are granted a discount of " + discountPercent +"%");
+Console.WriteLine("Discount amount: " + discountSum.ToString("F2") + " EUR");
+Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2") +" EUR");
 ```
 
 **Testtreiber**
