@@ -19,9 +19,6 @@ Team: Jakob Moser, Samuel Gorbach, Florian Gorbach
 | 8 | Zahlen raten: Erweiterung | 1 | Samuel |
 | 9 | Lizenzrechner | 2 | Florian |
 
-*Graue Texte in eckigen Klammern sind Platzhalter und werden durch den eigenen Inhalt ersetzt.*
-
-*Die Theorieaufgabe 1 (Zusatzpunkte) wird als eigene Foliendatei abgegeben und ist nicht Teil dieses Dokuments.*
 
 ## Aufgabe 2 – Datentypen, Operatoren und Ausdrücke
 
@@ -119,7 +116,7 @@ Datentyp: System.Double
 Ergebnis: 3
 ```
 
-## Aufgabe 3: Boolesche Ausdrücke (2 Punkte)
+## Aufgabe 3: Boolesche Ausdrücke
 
 Bearbeitet von: Florian
 
@@ -149,7 +146,7 @@ Syntaktisch inkorrekte Ausdrücke werden mit „Fehler!“ gekennzeichnet.
 | e && d \|\| !f | True | && wird vor \|\| ausgewertet: (true && false) \|\| true. |
 | !d \|\| f && e | True | && wird vor \|\| ausgewertet: true \|\| (false && true). |
 
-## Aufgabe 4: Code lesen (2 Punkte)
+## Aufgabe 4: Code lesen
 
 Bearbeitet von: Florian
 
@@ -191,7 +188,7 @@ Result =
 1
 ```
 
-## Aufgabe 5: Code lesen und Schreibtischtest: Turmrechnen (4 Punkte)
+## Aufgabe 5: Code lesen und Schreibtischtest: Turmrechnen
 
 Bearbeitet von: Jakob
 
@@ -302,17 +299,17 @@ Auch hier laufen beide Schleifen nicht, weil i bei 2 startet und die Höhe klein
 
 ### b) Notwendigkeit von try und catch
 
-Der try-catch Block ist notwendig, weil Conver.ToInt32 die Benutzereingabe in eine ganze Zahl umwandelt, dabei können leicht Fehler passieren.
+Der try-catch Block ist notwendig, weil Convert.ToInt32 die Benutzereingabe in eine ganze Zahl umwandelt, dabei können leicht Fehler passieren.
 
 Fehler:
 
 Keine gültige Zahl (abc, oder leere Eingabe): **FormatException**
 
-Zu große oder kleine Zahl **(zahl < -2.147.483.648, zahl > 2.147.483.648)**: **OverflowException**
+Zu große oder kleine Zahl **(zahl < -2.147.483.648, zahl > 2.147.483.647)**: **OverflowException**
 
 Ohne Error handling würde das Programm an dieser Stelle abstürzen. Der Catch Block aber fängt die Exception ab, gibt eine Fehlermeldung aus und sorgt dafür, dass das Programm kontrolliert endet, ohne mit ungültigen Werten weiterzurechnen.
 
-## Aufgabe 6: Countdown (1 Punkt, Live-Demo)
+## Aufgabe 6: Countdown
 
 Bearbeitet von: Jakob
 
@@ -501,7 +498,7 @@ namespace T1.Services
 
 ![Aufgezeichnete Konsolenausgabe des zweiten Testlaufs](docs/aufgabe-7/testlauf-2.png)
 
-## Aufgabe 8: Zahlen raten: Erweiterung (1 Punkt)
+## Aufgabe 8: Zahlen raten: Erweiterung
 
 Bearbeitet von: Jakob
 
@@ -587,10 +584,6 @@ Console.WriteLine("Discount amount: " + discountSum.ToString("F2") + " EUR");
 Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2") +" EUR");
 ```
 
-**Testtreiber**
-
-> [Source Code des Testtreibers hier einfügen]
-
 ### b) Testfälle
 
 | **Anzahl User** | **Rabatt in %** | **Rabattbetrag (EUR)** | **Endpreis (EUR)** | **Ergebnis** |
@@ -600,12 +593,6 @@ Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2")
 | 5 | 5 | 1,25 | 23,70 |  |
 | 14 | 5 | 3,49 | 66,37 |  |
 | 15 | 10 | 7,49 | 67,37 |  |
-
-### Konsolen-Output
-
-**Testtreiber**
-
-> [Ausgabe des Testtreibers hier einfügen]
 
 **Beispiellauf mit 5 Usern**
 
@@ -624,11 +611,3 @@ By Having 5 Users, you are granted a discount of 5%
 Discount amount: 1,25 EUR 
 The costs of the licences will be: 23,70 EUR
 ```
-
-### Annahmen
-
-*[Getroffene Annahmen]*
-
-## Quellen
-
-*[Verwendete Quellen, z. B. die Links aus der Angabe oder die Microsoft-Dokumentation]*
