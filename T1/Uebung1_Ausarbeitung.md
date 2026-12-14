@@ -254,13 +254,13 @@ Bearbeitet von: Jakob
 
 ### Lösungsidee
 
-Der Startwert wird eingelesen und mit IsValid() geprüft, ob er größer als 0 ist. Ist er gültig, zählt eine do-while-Schleife in Einer schritten herunter und gibt jeden Schritt aus, weil laut Flussdiagramm zuerst abgezogen und erst danach die Bedingung geprüft wird. Bei einem Wert kleiner oder gleich 0 wird stattdessen „Invalid Countdown!“ ausgegeben.
+Der Startwert wird eingelesen und mit IsValid() geprüft, ob er größer als 0 ist. Ist er gültig, zählt eine do-while-Schleife in Einerschritten herunter und gibt jeden Schritt aus, weil laut Flussdiagramm zuerst abgezogen und erst danach die Bedingung geprüft wird. Nach der Schleife werden der Endwert 0 und „Countdown finished!“ ausgegeben. Bei einem Wert kleiner oder gleich 0 wird stattdessen „Invalid Countdown!“ ausgegeben.
 
 ### Source Code
 
 **CountdownService.cs**
 
-```
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -306,13 +306,18 @@ namespace T1.Services
         }
     }
 }
-
-
 ```
+
+### Testfälle
+
+| **Eingabe** | **Erwartete Ausgabe** | **Tatsächliche Ausgabe** |
+| --- | --- | --- |
+| 10 | Countdown: 10 bis Countdown: 0, danach „Countdown finished!“ | wie erwartet |
+| -5 | „Invalid Countdown!“ | wie erwartet |
 
 ### Konsolen-Output
 
-**Programm.cs -> CounterService.cs**
+**Testlauf 1: gültiger Startwert (Eingabe 10)**
 
 ```text
 --- Select a project ---
@@ -336,9 +341,9 @@ Countdown: 0
 Countdown finished!
 ```
 
-## CounterService.cs -> Invalid input
+**Testlauf 2: ungültiger Startwert (Eingabe -5)**
 
-```
+```text
 --- Select a project ---
 [1] Countdown
 [2] NumberGuesser
@@ -348,6 +353,13 @@ Enter start value for contdown:
 -5
 Invalid Countdown!
 ```
+
+### Annahmen
+
+- Die Meldungen werden auf Englisch ausgegeben: „Invalid Countdown!“ entspricht „Ungültiger Countdown“ aus dem Flussdiagramm, „Countdown finished!“ entspricht „Countdown abgelaufen!“.
+- Abweichend vom Flussdiagramm wird der Wert von cntdwn bei jedem Schritt ausgegeben, einschließlich des Endwerts 0. Die Angabe erlaubt das ausdrücklich.
+- Es wird eine ganze Zahl eingegeben. Andere Eingaben (z. B. Text) werden nicht abgefangen.
+- Das Programm wurde manuell mit den dokumentierten Eingaben getestet. Auf einen automatisierten Testtreiber wurde verzichtet.
 
 ## Aufgabe 7: Zahlen raten (4 Punkte)
 
@@ -450,7 +462,7 @@ Bearbeitet von: Florian
 
 ### Lösungsidee
 
-*Nach Eingabe der Benutzeranzahl soll **durch** eine **if** **else** Konstruktion die Rabatthöhe bestimmt werden. Anschl**ießend wird der Gesamtpreis mit Lizenzkosten * Benutzeranzahl berechnet und der Rabatt davon abgezogen.*
+Nach Eingabe der Benutzeranzahl soll durch eine if else Konstruktion die Rabatthöhe bestimmt werden. Anschließend wird der Gesamtpreis mit Lizenzkosten \* Benutzeranzahl berechnet und der Rabatt davon abgezogen.
 
 ### a) Source Code
 
@@ -458,36 +470,36 @@ Bearbeitet von: Florian
 
 ```csharp
 int userCount = 0;
-            const decimal licencePrice = 4.99M;
-            decimal fullPrice = 0;
-            decimal discountPercent = 0;
-            decimal discountSum = 0;
-            decimal endPrice = 0;
+const decimal licencePrice = 4.99M;
+decimal fullPrice = 0;
+decimal discountPercent = 0;
+decimal discountSum = 0;
+decimal endPrice = 0;
 
-            Console.WriteLine("Enter amount of Users: ");
-            userCount = Convert.ToInt32(Console.ReadLine());
+Console.WriteLine("Enter amount of Users: ");
+userCount = Convert.ToInt32(Console.ReadLine());
 
-            fullPrice = userCount * licencePrice;
+fullPrice = userCount * licencePrice;
 
-            if(userCount > 14)
-            {
-                discountPercent = 10;
-            }
-            else if (userCount > 4)
-            {
-                discountPercent = 5;
-            }
-            else
-            {
-                discountPercent = 0;
-            }
-            discountSum = (fullPrice / 100) * discountPercent;
-            endPrice = fullPrice - discountSum;
-            Console.WriteLine("--LicenceCalculator--");
-            Console.WriteLine("User Count: " + userCount);
-            Console.WriteLine("By Having " + userCount +" Users, you are granted a discount of " + discountPercent +"%");
-            Console.WriteLine("Discount amount: " + discountSum.ToString("F2") + " EUR");
-            Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2") +" EUR");
+if(userCount > 14)
+{
+    discountPercent = 10;
+}
+else if (userCount > 4)
+{
+    discountPercent = 5;
+}
+else
+{
+    discountPercent = 0;
+}
+discountSum = (fullPrice / 100) * discountPercent;
+endPrice = fullPrice - discountSum;
+Console.WriteLine("--LicenceCalculator--");
+Console.WriteLine("User Count: " + userCount);
+Console.WriteLine("By Having " + userCount +" Users, you are granted a discount of " + discountPercent +"%");
+Console.WriteLine("Discount amount: " + discountSum.ToString("F2") + " EUR");
+Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2") +" EUR");
 ```
 
 **Testtreiber**
