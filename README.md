@@ -19,16 +19,17 @@ Team: Jakob Moser, Samuel Gorbach, Florian Gorbach
 | 8 | Zahlen raten: Erweiterung | 1 | Samuel |
 | 9 | Lizenzrechner | 2 | Florian |
 
+*Die Theorieaufgabe 1 (Zusatzpunkte) wird als eigene Foliendatei abgegeben und ist nicht Teil dieses Dokuments.*
 
-## Aufgabe 2 – Datentypen, Operatoren und Ausdrücke
+## Aufgabe 2: Datentypen, Operatoren und Ausdrücke (4 Punkte)
 
-Bearbeitet von Samuel
+Bearbeitet von: Samuel
 
 C# leitet bei einer Deklaration mit `var` den statischen Typ aus dem Ausdruck rechts vom Gleichheitszeichen ab. Der [DatatypeService](T1/Services/DatatypeService.cs) gibt den .NET-Typ über `GetType()` und den Wert über die Konsole aus. Zum Starten im Projektroot `dotnet run --project T1/T1.csproj` ausführen und im Menü `2` eingeben.
 
 ### a) Datentyp und Ergebnis der Zuweisungen
 
-| Ausdruck | Datentyp | Ergebnis | Begründung |
+| **Ausdruck** | **Datentyp** | **Ergebnis** | **Begründung** |
 | --- | --- | --- | --- |
 | `var a = 4.987654321987654321;` | `double` (`System.Double`) | `4,987654321987654` | Ein Gleitkommaliteral ohne Suffix hat den Typ `double` mit 64 bit. Der Wert wird auf die verfügbare binäre Genauigkeit gerundet. |
 | `var b = 3.14159265358f;` | `float` (`System.Single`) | `3,1415927` | Das Suffix `f` legt `float` mit 32 bit fest. Dessen geringere Genauigkeit führt zur gezeigten gerundeten Ausgabe. |
@@ -41,7 +42,7 @@ C# leitet bei einer Deklaration mit `var` den statischen Typ aus dem Ausdruck re
 
 ### b) Datentyp und Ergebnis der Ausdrücke
 
-| Variable | Ausdruck | Datentyp | Ergebnis | Begründung |
+| **Variable** | **Ausdruck** | **Datentyp** | **Ergebnis** | **Begründung** |
 | --- | --- | --- | --- | --- |
 | `ba` | `3 != 3 && 4 <= 7` | `bool` (`System.Boolean`) | `False` | `3 != 3` ergibt `false`. Durch die Kurzschlussauswertung von `&&` wird `4 <= 7` übersprungen. |
 | `bb` | `87 / 4 + 21f` | `float` (`System.Single`) | `42` | `87 / 4` ist eine Ganzzahldivision und ergibt `21`. Bei der Addition mit `21f` wird das erste Ergebnis zu `float` konvertiert. |
@@ -52,7 +53,7 @@ C# leitet bei einer Deklaration mit `var` den statischen Typ aus dem Ausdruck re
 | `bg` | `4.0 * 37 % 7` | `double` (`System.Double`) | `1` | `*` und `%` haben denselben Vorrang und werden von links nach rechts ausgewertet. Wegen `4.0` wird mit `double` gerechnet. Das Produkt ist 148, und bei der Division durch 7 bleibt der Rest 1. |
 | `bh` | `1 != 0 ? 3.0f : 2.7` | `double` (`System.Double`) | `3` | Die Bedingung ist wahr und wählt `3.0f`. Der Ergebnistyp des bedingten Ausdrucks ist `double`, da `float` implizit zu `double` konvertiert werden kann und der andere Zweig bereits `double` ist. |
 
-### Konsolenausgabe
+### Konsolen-Output
 
 ```text
 --- Variable a ---
@@ -116,7 +117,72 @@ Datentyp: System.Double
 Ergebnis: 3
 ```
 
-## Aufgabe 3: Boolesche Ausdrücke
+### Source Code
+
+**DatatypeService.cs**
+
+```csharp
+using Microsoft.VisualBasic;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace T1.Services
+{
+    internal class DatatypeService
+    {
+        public void startDatatype()
+        {
+            var a = 4.987654321987654321;
+            var b = 3.14159265358f;
+            var c = 3.5m;
+            var d = 0xFeeL;
+            var e = 347u;
+            var f = 314159E-5F;
+            var g = "B\bEngel\'";
+            var h = '\a';
+
+            printVariable(a, nameof(a));
+            printVariable(b, nameof(b));
+            printVariable(c, nameof(c));
+            printVariable(d, nameof(d));
+            printVariable(e, nameof(e));
+            printVariable(f, nameof(f));
+            printVariable(g, nameof(g));
+            printVariable(h, nameof(h));
+
+            var ba = 3 != 3 && 4 <= 7;
+            var bb = 87 / 4 + 21f;
+            var bc = "Hallo Welt!"[6];
+            var bd = "coder" + 4 + "ever";
+            //var be = 987654 * 12345;
+            var bf = 424 + "You";
+            var bg = 4.0 * 37 % 7;
+            var bh = 1 != 0 ? 3.0f : 2.7;
+
+            printVariable(ba, nameof(ba));
+            printVariable(bb, nameof(bb));
+            printVariable(bc, nameof(bc));
+            printVariable(bd, nameof(bd));
+            //printVariable(be, nameof(be));
+            printVariable(bf, nameof(bf));
+            printVariable(bg, nameof(bg));
+            printVariable(bh, nameof(bh));
+
+        }
+
+        private void printVariable(Object o, String c)
+        {
+            Console.WriteLine();
+            Console.WriteLine("--- Variable " + c + " ---");
+            Console.WriteLine("Datentyp: " + o.GetType());
+            Console.WriteLine("Ergebnis: " + o);
+        }
+    }
+}
+```
+
+## Aufgabe 3: Boolesche Ausdrücke (2 Punkte)
 
 Bearbeitet von: Florian
 
@@ -146,7 +212,7 @@ Syntaktisch inkorrekte Ausdrücke werden mit „Fehler!“ gekennzeichnet.
 | e && d \|\| !f | True | && wird vor \|\| ausgewertet: (true && false) \|\| true. |
 | !d \|\| f && e | True | && wird vor \|\| ausgewertet: true \|\| (false && true). |
 
-## Aufgabe 4: Code lesen
+## Aufgabe 4: Code lesen (2 Punkte)
 
 Bearbeitet von: Florian
 
@@ -172,14 +238,14 @@ do
 | 12 | 0 | 6 | true | 0 |
 | 6 | 0 | 3 | true | 0 |
 | 3 | 1 | 1 | true | 1 |
-| 1 | 1 | 0 | true | 1 |
-| 0 | 0 | 0 | false | - |
+| 1 | 1 | 0 | false | 1 |
+
+Nach dem siebten Durchlauf ist num = 0. Die Bedingung num != 0 ist damit false und die Schleife endet.
 
 ### Ausgabe des Programms
 
 ```text
-Result = 
-1
+Result = 1
 1
 1
 0
@@ -188,7 +254,7 @@ Result =
 1
 ```
 
-## Aufgabe 5: Code lesen und Schreibtischtest: Turmrechnen
+## Aufgabe 5: Code lesen und Schreibtischtest: Turmrechnen (4 Punkte)
 
 Bearbeitet von: Jakob
 
@@ -309,7 +375,7 @@ Zu große oder kleine Zahl **(zahl < -2.147.483.648, zahl > 2.147.483.647)**: **
 
 Ohne Error handling würde das Programm an dieser Stelle abstürzen. Der Catch Block aber fängt die Exception ab, gibt eine Fehlermeldung aus und sorgt dafür, dass das Programm kontrolliert endet, ohne mit ungültigen Werten weiterzurechnen.
 
-## Aufgabe 6: Countdown
+## Aufgabe 6: Countdown (1 Punkt, Live-Demo)
 
 Bearbeitet von: Jakob
 
@@ -382,10 +448,11 @@ namespace T1.Services
 
 ```text
 --- Select a project ---
-[1] Countdown
-[2] NumberGuesser
-[3] LicenceCalculator
-Enter project name or number: 1
+Task [2] Datatypes, Operators and Expressions
+Task [6] Countdown
+Task [7] and [8] NumberGuesser
+Task [9] LicenceCalculator
+Enter project name or number: 6
 Enter start value for contdown:
 10
 Countdown: 10
@@ -406,10 +473,11 @@ Countdown finished!
 
 ```text
 --- Select a project ---
-[1] Countdown
-[2] NumberGuesser
-[3] LicenceCalculator
-Enter project name or number: 1
+Task [2] Datatypes, Operators and Expressions
+Task [6] Countdown
+Task [7] and [8] NumberGuesser
+Task [9] LicenceCalculator
+Enter project name or number: 6
 Enter start value for contdown:
 -5
 Invalid Countdown!
@@ -422,22 +490,26 @@ Invalid Countdown!
 - Es wird eine ganze Zahl eingegeben. Andere Eingaben (z. B. Text) werden nicht abgefangen.
 - Das Programm wurde manuell mit den dokumentierten Eingaben getestet. Auf einen automatisierten Testtreiber wurde verzichtet.
 
-## Aufgabe 7 – Zahlen raten
+## Aufgabe 7: Zahlen raten (4 Punkte)
 
-Bearbeitet von Samuel
+Bearbeitet von: Samuel
 
 ### Lösungsidee
 
 Das Programm liest eine Untergrenze und eine Obergrenze ein und zieht daraus eine Zufallszahl. Solange der Tipp von der gesuchten Zahl abweicht, zeigt das Programm an, ob er zu klein oder zu groß ist, und fragt erneut nach. Bei einem Treffer gibt es die Erfolgsmeldung aus und beendet die Runde.
 
-### a) Implementierung
+### a) Source Code
 
-Die Ausarbeitung bezieht sich auf Commit `7b29839` auf `feat/aufgabe-7`. In diesem Stand startet `dotnet run --project T1/T1.csproj` das Menü. Die Eingabe `numberguesser` öffnet das Spiel.
+Das Spiel ist in der Klasse NumberGuesserService umgesetzt. `dotnet run --project T1/T1.csproj` startet das Menü, die Eingabe `7` oder `numberguesser` öffnet das Spiel. Die Klasse enthält bereits die Erweiterung aus Aufgabe 8 (Versuchszähler und Beenden mit `q`), weil beide Aufgaben in einer gemeinsamen Lösung umgesetzt sind.
+
+**NumberGuesserService.cs**
 
 ```csharp
 using System;
 using System.Collections.Generic;
 using System.Dynamic;
+using System.Linq.Expressions;
+using System.Reflection.Metadata;
 using System.Security.Cryptography;
 using System.Text;
 
@@ -449,20 +521,40 @@ namespace T1.Services
         {
             int min = requestNumber("min");
             int max = requestNumber("max");
-            int ratezahl = Random.Shared.Next(min, max++);
             int eingabe = requestNumber("geratene");
-            while (eingabe != ratezahl)
+            while (true)
             {
-                if(eingabe < ratezahl)
+                int counter = 1;
+                int ratezahl = Random.Shared.Next(min, max++);
+                while (eingabe != ratezahl)
                 {
-                    Console.WriteLine("zu klein");
-                } else
-                {
-                    Console.WriteLine("zu groß");
+                    counter++;
+                    if (eingabe < ratezahl)
+                    {
+                        Console.WriteLine("zu klein");
+                    }
+                    else
+                    {
+                        Console.WriteLine("zu groß");
+                    }
+                    eingabe = requestNumber("geratene");
                 }
-                eingabe = requestNumber("geratene");
+                Console.WriteLine("Richtiiiiig!!!");
+                Console.WriteLine("du hast " + counter + " Versuche gebraucht.");
+                Console.WriteLine("Gib eine neue Zahl ein oder drück \"q\", um das Spiel zu beenden.");
+                var s = Console.ReadLine();
+                if (s == "q")
+                {
+                    break;
+                }
+                else if (int.TryParse(s, out eingabe))
+                { }
+                else
+                {
+                    Console.WriteLine("ungültige Eingabe. Tschüdldü");
+                    break;
+                }
             }
-            Console.WriteLine("Richtiiiiig!!!");
         }
 
         private int requestNumber(string input)
@@ -482,61 +574,117 @@ namespace T1.Services
 }
 ```
 
-`Random.Shared.Next(min, max++)` erhält den ursprünglichen Wert von `max` als exklusive Obergrenze. Bei `min < max` kann die gezogene Zahl daher zwischen `min` und `max - 1` liegen. Lokal wird `max` durch den Postinkrementoperator anschließend um 1 erhöht. Die Testläufe verwenden aufeinanderfolgende Grenzen, damit jeweils genau eine Zahl gezogen werden kann. Die Implementierung setzt voraus, dass die Untergrenze höchstens so groß ist wie die Obergrenze. Bei vertauschten Grenzen bricht `Random.Next` mit einer Ausnahme ab.
+`Random.Shared.Next(min, max++)` erhält den aktuellen Wert von `max` als exklusive Obergrenze. Bei `min < max` liegt die gezogene Zahl in der ersten Runde daher zwischen `min` und `max - 1`. Durch den Postinkrementoperator wird `max` anschließend um 1 erhöht, sodass die Obergrenze mit jeder weiteren Runde um 1 wächst.
 
 ### b) Testläufe
 
+#### Testlauf 1 – Zu große Tipps und Treffer an der Untergrenze
 
-
-#### Testlauf 1 – Hinweise und Spielende
-
+Der Bereich ist 1 bis 50. Die Tipps 25, 12, 10, 5 und 2 sind jeweils zu groß, der sechste Tipp 1 ist richtig. Der Lauf zeigt den Hinweis „zu groß“ bei jedem Fehlversuch, dass auch die Untergrenze selbst gezogen werden kann, und die Ausgabe der Versuchsanzahl 6.
 
 ![Aufgezeichnete Konsolenausgabe des ersten Testlaufs](docs/aufgabe-7/testlauf-1.png)
 
-#### Testlauf 2 – Ungültige Eingabe und negative Zahl
+#### Testlauf 2 – Beide Hinweise
 
+Der Ausschnitt beginnt beim ersten Tipp. Die Tipps 25 und 5 sind zu groß, der Tipp 1 ist zu klein, der vierte Tipp 2 ist richtig. Der Lauf zeigt beide Hinweise („zu groß“ und „zu klein“) und die Ausgabe der Versuchsanzahl 4.
 
 ![Aufgezeichnete Konsolenausgabe des zweiten Testlaufs](docs/aufgabe-7/testlauf-2.png)
 
-## Aufgabe 8: Zahlen raten: Erweiterung
+### c) Testlauf im Debug-Modus
 
-Bearbeitet von: Jakob
+Die Tabelle zeigt die schrittweise Zuweisung der lokalen Variablen für den Ablauf aus Testlauf 1 (min = 1, max = 50, gezogene Zahl 1).
+
+| **Schritt** | **min** | **max** | **ratezahl** | **eingabe** | **counter** | **Ausgabe** |
+| --- | --- | --- | --- | --- | --- | --- |
+| Eingabe von min | 1 | – | – | – | – | gib die min Nummer an. |
+| Eingabe von max | 1 | 50 | – | – | – | gib die max Nummer an. |
+| Eingabe des ersten Tipps | 1 | 50 | – | 25 | – | gib die geratene Nummer an. |
+| Start der Runde | 1 | 51 | 1 | 25 | 1 | – |
+| 1. Durchlauf (25 != 1) | 1 | 51 | 1 | 12 | 2 | zu groß |
+| 2. Durchlauf (12 != 1) | 1 | 51 | 1 | 10 | 3 | zu groß |
+| 3. Durchlauf (10 != 1) | 1 | 51 | 1 | 5 | 4 | zu groß |
+| 4. Durchlauf (5 != 1) | 1 | 51 | 1 | 2 | 5 | zu groß |
+| 5. Durchlauf (2 != 1) | 1 | 51 | 1 | 1 | 6 | zu groß |
+| Schleife endet (1 == 1) | 1 | 51 | 1 | 1 | 6 | Richtiiiiig!!! du hast 6 Versuche gebraucht. |
+
+In jedem Durchlauf wird zuerst counter erhöht, dann der Hinweis ausgegeben und danach der nächste Tipp in eingabe eingelesen. Der Wert von max ist nach dem Ziehen der Zufallszahl 51, weil der Postinkrementoperator erst nach der Übergabe an Random.Shared.Next wirkt.
+
+> [Screenshot des Debuggers mit den lokalen Variablen hier einfügen]
+
+### Annahmen
+
+- Die Untergrenze ist höchstens so groß wie die Obergrenze. Bei vertauschten Grenzen bricht Random.Next mit einer Ausnahme ab.
+- Ungültige Eingaben bei den Zahlenabfragen werden abgefangen und erneut abgefragt.
+- Die Hinweise beziehen sich auf den Tipp: „zu klein“ bedeutet, dass die zu ratende Zahl größer ist, „zu groß“ bedeutet, dass sie kleiner ist.
+- Das Programm wurde manuell mit den dokumentierten Testläufen getestet. Auf einen automatisierten Testtreiber wurde verzichtet.
+
+## Aufgabe 8: Zahlen raten: Erweiterung (1 Punkt)
+
+Bearbeitet von: Samuel
 
 ### Lösungsidee
 
-*[Lösungsidee in zwei bis drei Sätzen zu Versuchszähler und Beenden mit q]*
+Ein Zähler startet in jeder Runde bei 1 und wird bei jedem falschen Tipp um 1 erhöht, sodass nach dem Treffer die Anzahl der benötigten Versuche ausgegeben werden kann. Die Spielrunde liegt in einer äußeren Endlosschleife: Nach dem Treffer beendet die Eingabe q das Spiel mit break, eine eingegebene Zahl startet eine neue Runde mit neuer Zufallszahl und zählt als deren erster Tipp.
 
 ### a) Source Code
 
-**Service-Klasse**
+Die Erweiterung ist nicht als getrennte Kopie, sondern direkt in NumberGuesserService umgesetzt. Der vollständige Code steht bei Aufgabe 7 a). Der folgende Ausschnitt aus StartNumberGuesser zeigt die äußere Schleife mit dem Versuchszähler und der Abfrage nach dem Treffer.
 
-> [Source Code hier einfügen]
-
-**Testtreiber**
-
-> [Source Code des Testtreibers hier einfügen]
-
-**Ausgabe des Testtreibers**
-
-> [Ausgabe des Testtreibers hier einfügen]
+```csharp
+while (true)
+{
+    int counter = 1;
+    int ratezahl = Random.Shared.Next(min, max++);
+    while (eingabe != ratezahl)
+    {
+        counter++;
+        if (eingabe < ratezahl)
+        {
+            Console.WriteLine("zu klein");
+        }
+        else
+        {
+            Console.WriteLine("zu groß");
+        }
+        eingabe = requestNumber("geratene");
+    }
+    Console.WriteLine("Richtiiiiig!!!");
+    Console.WriteLine("du hast " + counter + " Versuche gebraucht.");
+    Console.WriteLine("Gib eine neue Zahl ein oder drück \"q\", um das Spiel zu beenden.");
+    var s = Console.ReadLine();
+    if (s == "q")
+    {
+        break;
+    }
+    else if (int.TryParse(s, out eingabe))
+    { }
+    else
+    {
+        Console.WriteLine("ungültige Eingabe. Tschüdldü");
+        break;
+    }
+}
+```
 
 ### b) Testläufe
 
-#### Testlauf 1
+#### Testlauf 1 – Beenden mit q
 
-*[Überlegung, z. B. Zahl mit mehreren Versuchen erraten, Anzahl der Versuche wird angezeigt, Beenden mit q]*
+Nach dem Erraten wird q eingegeben. Erwartet wird, dass die Anzahl der Versuche ausgegeben wird und das Programm ohne weitere Abfrage endet.
 
 > [Screenshot von Testlauf 1 hier einfügen]
 
-#### Testlauf 2
+#### Testlauf 2 – Neue Runde
 
-*[Überlegung, z. B. nach dem Erraten eine andere Eingabe als q, neue Zufallszahl, zweite Runde]*
+Nach dem Erraten wird statt q eine Zahl eingegeben. Erwartet wird eine neue Runde mit neuer Zufallszahl, in der die eingegebene Zahl als erster Tipp zählt und der Zähler wieder bei 1 beginnt.
 
 > [Screenshot von Testlauf 2 hier einfügen]
 
 ### Annahmen
 
-*[Getroffene Annahmen]*
+- Aufgabe 7 und Aufgabe 8 sind in einer gemeinsamen Klasse umgesetzt und werden über denselben Menüpunkt gestartet.
+- Abweichend von der Angabe startet nur eine eingegebene Zahl eine neue Runde. Jede andere Eingabe außer q beendet das Spiel mit der Meldung „ungültige Eingabe. Tschüdldü“.
+- Die Obergrenze des Zahlenbereichs wächst mit jeder weiteren Runde um 1 (siehe Aufgabe 7 a).
 
 ## Aufgabe 9: Lizenzrechner (2 Punkte)
 
@@ -548,66 +696,139 @@ Nach Eingabe der Benutzeranzahl soll durch eine if else Konstruktion die Rabatth
 
 ### a) Source Code
 
-**Service-Klasse**
+**LicenceCalculatorService.cs**
 
 ```csharp
-int userCount = 0;
-const decimal licencePrice = 4.99M;
-decimal fullPrice = 0;
-decimal discountPercent = 0;
-decimal discountSum = 0;
-decimal endPrice = 0;
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices.Marshalling;
+using System.Text;
 
-Console.WriteLine("Enter amount of Users: ");
-userCount = Convert.ToInt32(Console.ReadLine());
+namespace T1.Services
+{
+    internal class LicenceCalculatorService
+    {
+        public void StartLicenceCalculator()
+        {
+            int userCount = 0;
+            const decimal licencePrice = 4.99M;
+            decimal fullPrice = 0;
+            decimal discountPercent = 0;
+            decimal discountSum = 0;
+            decimal endPrice = 0;
 
-fullPrice = userCount * licencePrice;
+            Console.WriteLine("Enter amount of Users: ");
+            userCount = Convert.ToInt32(Console.ReadLine());
 
-if(userCount > 14)
-{
-    discountPercent = 10;
+            fullPrice = userCount * licencePrice;
+
+            if(userCount > 14)
+            {
+                discountPercent = 10;
+            }
+            else if (userCount > 4)
+            {
+                discountPercent = 5;
+            }
+            else
+            {
+                discountPercent = 0;
+            }
+            discountSum = (fullPrice / 100) * discountPercent;
+            endPrice = fullPrice - discountSum;
+            Console.WriteLine("--LicenceCalculator--");
+            Console.WriteLine("User Count: " + userCount);
+            Console.WriteLine("By Having " + userCount +" Users, you are granted a discount of " + discountPercent +"%");
+            Console.WriteLine("Discount amount: " + discountSum.ToString("F2") + " EUR");
+            Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2") +" EUR");
+        }
+    }
 }
-else if (userCount > 4)
-{
-    discountPercent = 5;
-}
-else
-{
-    discountPercent = 0;
-}
-discountSum = (fullPrice / 100) * discountPercent;
-endPrice = fullPrice - discountSum;
-Console.WriteLine("--LicenceCalculator--");
-Console.WriteLine("User Count: " + userCount);
-Console.WriteLine("By Having " + userCount +" Users, you are granted a discount of " + discountPercent +"%");
-Console.WriteLine("Discount amount: " + discountSum.ToString("F2") + " EUR");
-Console.WriteLine("The costs of the licences will be: "+ endPrice.ToString("F2") +" EUR");
 ```
 
 ### b) Testfälle
 
-| **Anzahl User** | **Rabatt in %** | **Rabattbetrag (EUR)** | **Endpreis (EUR)** | **Ergebnis** |
-| --- | --- | --- | --- | --- |
-| 1 | 0 | 0 | 4,99 |  |
-| 4 | 0 | 0 | 19,96 |  |
-| 5 | 5 | 1,25 | 23,70 |  |
-| 14 | 5 | 3,49 | 66,37 |  |
-| 15 | 10 | 7,49 | 67,37 |  |
+Die Tabelle zeigt die erwarteten Ausgaben für die Grenzwerte der Rabattstufen.
+
+| **Anzahl User** | **Rabatt in %** | **Rabattbetrag (EUR)** | **Endpreis (EUR)** |
+| --- | --- | --- | --- |
+| 1 | 0 | 0,00 | 4,99 |
+| 4 | 0 | 0,00 | 19,96 |
+| 5 | 5 | 1,25 | 23,70 |
+| 14 | 5 | 3,49 | 66,37 |
+| 15 | 10 | 7,49 | 67,37 |
+
+### Konsolen-Output
 
 **Beispiellauf mit 5 Usern**
 
 ```text
---- Select a project --- 
-[1] Countdown 
-[2] NumberGuesser 
-[3] NumberGuesserExtended 
-[4] LicenceCalculator 
-Enter project name or number: 4 
+--- Select a project ---
+Task [2] Datatypes, Operators and Expressions
+Task [6] Countdown
+Task [7] and [8] NumberGuesser
+Task [9] LicenceCalculator
+Enter project name or number: 9
 Enter amount of Users:
 5
- --LicenceCalculator-- 
-User Count: 5 
-By Having 5 Users, you are granted a discount of 5% 
-Discount amount: 1,25 EUR 
+--LicenceCalculator--
+User Count: 5
+By Having 5 Users, you are granted a discount of 5%
+Discount amount: 1,25 EUR
 The costs of the licences will be: 23,70 EUR
+```
+
+### Annahmen
+
+- Es wird eine positive ganze Zahl eingegeben. Andere Eingaben werden nicht abgefangen.
+- Die Rabattstufen sind: bis 4 User kein Rabatt, 5 bis 14 User 5 %, ab 15 User 10 %.
+- Die Ausgaben erfolgen auf Englisch. Das Dezimaltrennzeichen richtet sich nach der Systemsprache, hier ein Komma.
+- Das Programm wurde manuell getestet. Auf einen automatisierten Testtreiber wurde verzichtet.
+
+## Anhang: Program.cs
+
+Program.cs zeigt das Menü und startet die gewählte Aufgabe. Gestartet wird das Programm im Projektroot mit `dotnet run --project T1/T1.csproj`.
+
+```csharp
+using T1.Services;
+using T1.Tests;
+
+// ---------- Service Instances ----------
+CountdownService countdownService = new CountdownService();
+NumberGuesserService numberGuesserService = new NumberGuesserService();
+LicenceCalculatorService licenceService = new LicenceCalculatorService();
+DatatypeService datatypeService = new DatatypeService();
+
+// ---------- Test Instances ----------
+
+// ---------- Quick Menu ----------
+Console.WriteLine("--- Select a project ---");
+Console.WriteLine("Task [2] Datatypes, Operators and Expressions");
+Console.WriteLine("Task [6] Countdown");
+Console.WriteLine("Task [7] and [8] NumberGuesser");
+Console.WriteLine("Task [9] LicenceCalculator");
+Console.Write("Enter project name or number: ");
+string project = (Console.ReadLine() ?? "").Trim().ToLower();
+
+switch (project)
+{
+    case "2":
+        datatypeService.startDatatype();
+        break;
+    case "countdown":
+    case "6": 
+        countdownService.StartCountdown(); 
+        break;
+    case "numberguesser": 
+    case "7":
+        numberGuesserService.StartNumberGuesser(); 
+        break;
+    case "licencecalculator":
+    case "9":
+        licenceService.StartLicenceCalculator(); 
+        break;
+    default: 
+        Console.WriteLine("Invalid project name."); 
+        break;
+}
 ```
