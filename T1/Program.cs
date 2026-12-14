@@ -16,7 +16,6 @@ Console.WriteLine("Task [2] Datatypes, Operators and Expressions");
 Console.WriteLine("Task [6] Countdown");
 Console.WriteLine("Task [7] and [8] NumberGuesser");
 Console.WriteLine("Task [9] LicenceCalculator");
-Console.WriteLine("Task [10] Tests");
 Console.Write("Enter project name or number: ");
 string project = (Console.ReadLine() ?? "").Trim().ToLower();
 
@@ -40,9 +39,4 @@ switch (project)
     default: 
         Console.WriteLine("Invalid project name."); 
         break;
-    case "tests":
-    case "10":
-        countdownTests.RunCountdownTests();
-        break;
 }
-
