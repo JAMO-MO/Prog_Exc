@@ -8,7 +8,7 @@ using System.Text;
 
 namespace T1.Services
 {
-    internal class NumberGuesserServiceExtended
+    internal class NumberGuesserExtendedService
     {
         public void StartNumberGuesserExtended()
         {
@@ -18,7 +18,7 @@ namespace T1.Services
             while (true)
             {
                 int counter = 1;
-                int ratezahl = Random.Shared.Next(min, max++);
+                int ratezahl = Random.Shared.Next(min, max + 1);
                 while (eingabe != ratezahl)
                 {
                     counter++;

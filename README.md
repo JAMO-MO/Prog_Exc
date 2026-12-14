@@ -592,24 +592,18 @@ Der Ausschnitt beginnt beim ersten Tipp. Die Tipps 25 und 5 sind zu groß, der T
 
 ### c) Testlauf im Debug-Modus
 
-Die Tabelle zeigt die schrittweise Zuweisung der lokalen Variablen für den Ablauf aus Testlauf 1 (min = 1, max = 50, gezogene Zahl 1).
+Der Testlauf wurde mit min = 1 und max = 1 gestartet.
+Der erste Tipp war 0. Die lokalen Variablen wurden
+mithilfe des Debuggers betrachtet.
 
-| **Schritt** | **min** | **max** | **ratezahl** | **eingabe** | **counter** | **Ausgabe** |
-| --- | --- | --- | --- | --- | --- | --- |
-| Eingabe von min | 1 | – | – | – | – | gib die min Nummer an. |
-| Eingabe von max | 1 | 50 | – | – | – | gib die max Nummer an. |
-| Eingabe des ersten Tipps | 1 | 50 | – | 25 | – | gib die geratene Nummer an. |
-| Start der Runde | 1 | 51 | 1 | 25 | 1 | – |
-| 1. Durchlauf (25 != 1) | 1 | 51 | 1 | 12 | 2 | zu groß |
-| 2. Durchlauf (12 != 1) | 1 | 51 | 1 | 10 | 3 | zu groß |
-| 3. Durchlauf (10 != 1) | 1 | 51 | 1 | 5 | 4 | zu groß |
-| 4. Durchlauf (5 != 1) | 1 | 51 | 1 | 2 | 5 | zu groß |
-| 5. Durchlauf (2 != 1) | 1 | 51 | 1 | 1 | 6 | zu groß |
-| Schleife endet (1 == 1) | 1 | 51 | 1 | 1 | 6 | Richtiiiiig!!! du hast 6 Versuche gebraucht. |
+| Schritt | min | max | ratezahl | eingabe | Ausgabe |
+| --- | --- | --- | --- | --- | --- |
+| Schleifenbeginn | 1 | 1 | 1 | 0 | – |
+| Vergleich | 1 | 1 | 1 | 0 | zu klein |
+| Erneute Eingabe | 1 | 1 | 1 | 1 | – |
+| Schleifenende | 1 | 1 | 1 | 1 | Richtig! |
 
-In jedem Durchlauf wird zuerst counter erhöht, dann der Hinweis ausgegeben und danach der nächste Tipp in eingabe eingelesen. Der Wert von max ist nach dem Ziehen der Zufallszahl 51, weil der Postinkrementoperator erst nach der Übergabe an Random.Shared.Next wirkt.
-
-> [Screenshot des Debuggers mit den lokalen Variablen hier einfügen]
+![Debugger](docs/aufgabe-7/debugger.png)
 
 ### Annahmen
 
@@ -672,13 +666,13 @@ while (true)
 
 Nach dem Erraten wird q eingegeben. Erwartet wird, dass die Anzahl der Versuche ausgegeben wird und das Programm ohne weitere Abfrage endet.
 
-> [Screenshot von Testlauf 1 hier einfügen]
+![Testlauf 1](docs/aufgabe-8/testlauf-1.png)
 
 #### Testlauf 2 – Neue Runde
 
 Nach dem Erraten wird statt q eine Zahl eingegeben. Erwartet wird eine neue Runde mit neuer Zufallszahl, in der die eingegebene Zahl als erster Tipp zählt und der Zähler wieder bei 1 beginnt.
 
-> [Screenshot von Testlauf 2 hier einfügen]
+![Testlauf 2](docs/aufgabe-8/testlauf-2.png)
 
 ### Annahmen
 

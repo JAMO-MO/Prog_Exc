@@ -5,7 +5,7 @@ using T1.Tests;
 // ---------- Service Instances ----------
 CountdownService countdownService = new CountdownService();
 NumberGuesserService numberGuesserService = new NumberGuesserService();
-NumberGuesserServiceExtended numberGuesserServiceExtended = new NumberGuesserServiceExtended();
+NumberGuesserExtendedService numberGuesserExtendedService = new NumberGuesserExtendedService();
 LicenceCalculatorService licenceService = new LicenceCalculatorService();
 DatatypeService datatypeService = new DatatypeService();
 
@@ -36,7 +36,7 @@ switch (project)
         break;
     case "numberguesserextended":
     case "8":
-        numberGuesserServiceExtended.StartNumberGuesserExtended();
+        numberGuesserExtendedService.StartNumberGuesserExtended();
         break;
     case "licencecalculator":
     case "9":
