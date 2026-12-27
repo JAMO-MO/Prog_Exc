@@ -6,7 +6,7 @@ namespace T2.Services
 {
     internal class AlgorithmTestService
     {
-        public void startAlgorithmTest()
+        public void StartAlgorithmTest()
         {
 
         }
