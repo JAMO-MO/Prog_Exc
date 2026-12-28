@@ -1,5 +1,6 @@
-﻿
+
 using T2.Services;
+using T2.Tests;
 
 // ---------- Service Instances ----------
 AlgorithmTestService algorithmTestService = new AlgorithmTestService();
@@ -28,7 +29,8 @@ switch (project)
         Console.WriteLine("Coming soon...");
         break;
     case "5":
-        Console.WriteLine("Coming soon...");
+        Console.WriteLine();
+        Environment.ExitCode = new StringSeparationTest().Run() ? 0 : 1;
         break;
     case "6":
         Console.WriteLine("Coming soon...");
