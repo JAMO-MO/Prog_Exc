@@ -1,3 +1,4 @@
+// durch KI erstellt
 namespace T2.Services
 {
     internal class StringSeparationService
