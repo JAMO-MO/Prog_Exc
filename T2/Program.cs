@@ -1,5 +1,6 @@
-﻿
+
 using T2.Services;
+using T2.Tests;
 
 // ---------- Service Instances ----------
 AlgorithmTestService algorithmTestService = new AlgorithmTestService();
@@ -34,7 +35,8 @@ switch (project)
         break;
     case "stringsplitting":
     case "5":
-        stringSplitService.StartStringSplit();
+        Console.WriteLine();
+        Environment.ExitCode = new StringSeparationTest().Run() ? 0 : 1;
         break;
     case "parking":
     case "6":
