@@ -40,7 +40,7 @@ switch (project)
         break;
     case "parking":
     case "6":
-        parkingService.StartParkingService();
+        parkingService.StartParking();
         break;
     default:
         Console.WriteLine("Invalid project.");
