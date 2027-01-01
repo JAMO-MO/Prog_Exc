@@ -7,7 +7,6 @@ AlgorithmTestService algorithmTestService = new AlgorithmTestService();
 InvoiceService invoiceService = new InvoiceService();
 LeepYearService leepYearService = new LeepYearService();
 ParkingService parkingService = new ParkingService();
-StringSplitService stringSplitService = new StringSplitService();
 
 // ---------- Quick Menu ----------
 Console.WriteLine("--- Select a project ---");
